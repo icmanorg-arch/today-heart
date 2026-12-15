@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>오늘의 마음 (new version2 시제품)</title>
+<title>오늘의 마음 (버전 2.0.0)</title>
 <meta name="theme-color" content="#FAF7F1">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -76,7 +76,7 @@ details.review pre {white-space:pre-wrap; word-break:break-all; background:#F1F2
 <div class="start-panel"><p>정답은 없어요.<br>오늘 느낀 만큼만 눌러주세요.<br>답에 따라 다음 질문이 조금씩 달라져요.</p>
 <button class="primary" id="start">내 마음 살펴보기</button>
 <div class="aibox" id="aibox" hidden><label><input type="checkbox" id="ai-ok"><span><strong>와이파이에서 AI 도움 받기</strong><br>와이파이에 연결되어 있을 때만, 오늘 고른 마음의 이름과 색을 AI에 보내 위로글을 다듬어요. 이름이나 직접 쓴 글은 보내지 않아요. 연결이 안 되거나 답이 정해진 모양과 다르면 이 기기 안에서 만든 글을 그대로 드려요.</span></label><p class="muted" id="ai-mode-note"></p></div>
-<p class="fineprint">글을 입력하지 않고, 답은 이 기기 밖으로 나가지 않아요.</p><p class="fineprint">오늘의 마음 · new version2 시제품 new2-0.1</p></div>
+<p class="fineprint">글을 입력하지 않고, 답은 이 기기 밖으로 나가지 않아요.</p><p class="fineprint">오늘의 마음 · 버전 2.0.0</p></div>
 <p class="muted">돌봐야 할 자녀를 둔 부모님 자신의 오늘 마음을 살피는 시간입니다. 자녀를 평가하거나 부모님의 성격을 진단하는 도구가 아닙니다.</p>
 </section>
 <section id="survey" hidden aria-labelledby="survey-title"><h1 id="survey-title" tabindex="-1">오늘의 마음 살펴보기</h1>
@@ -92,7 +92,7 @@ details.review pre {white-space:pre-wrap; word-break:break-all; background:#F1F2
 <article id="letter" class="letter" aria-label="오늘을 위한 위로글"></article>
 <p class="source" id="source"></p>
 <div class="tools"><button id="alternate">다른 위로 읽기</button><button id="edit">답 고치기</button><button id="top">맨 위로</button><button id="restart">처음부터 다시 하기</button></div>
-<details class="review" id="review" hidden style="display:none"><summary>검토용: 이렇게 계산했어요 (시제품에만 있는 칸)</summary><div id="review-body"></div></details>
+<details class="review" id="review" hidden style="display:none"><summary>검토용: 이렇게 계산했어요</summary><div id="review-body"></div></details>
 </section>
 <section id="error" hidden role="alert"><h1 tabindex="-1">잠시 쉬어 가도 괜찮아요</h1><p>위로글을 여는 데 어려움이 생겼어요. 처음부터 다시 살펴보실 수 있습니다.</p><button id="recover">처음으로</button></section>
 </main><footer>‘오늘의 마음’은 위로글을 드리는 도구입니다. 마음의 상태를 확정하거나 상담을 대신하지 않아요. 감정 이름과 색은 The Feelz 감정의 수레바퀴(130가지)를 바탕으로 했습니다.</footer></div>
@@ -103,7 +103,7 @@ details.review pre {white-space:pre-wrap; word-break:break-all; background:#F1F2
 (function (root) {
 'use strict';
 const DATA2 = {
-  version: "new2-0.1",
+  version: "2.0.0", // 12-15 charlie 님: 판 이름 대신 버전 번호로 기존 웹판 1.0.3과 구별
   labels: ["전혀 아니에요", "조금 그래요", "많이 그래요", "아주 많이 그래요"],
   deg: {1: "조금 그렇다고", 2: "많이 그렇다고", 3: "아주 많이 그렇다고"},
   safetyItem: {id: "safety", q: "오늘 모든 짐을 내려놓고 잠시 어디론가 사라지고만 싶은 마음이 스쳤어요."},
@@ -1783,7 +1783,7 @@ else root.HeartEngine2 = api;
     info.textContent = `모드 ${A.mode} · 물은 문항 ${A.askedCount}개(답 ${A.answered}) · 조각 ${A.color.parts.map(p => `${D.t1.find(t => t.id === p.id).ko} ${p.hex} ${p.pct}%`).join(', ') || A.color.hex} · 빛깔 ${A.color.depth}${A.color.tone.name} · ${A.color.variant === 'bright' ? '밝은 쪽' : '무거운 쪽'}(${A.color.bright}) · 결론 주제 ${L.endKey} · 안전 안내 ${A.safety ? '있음' : '없음'} · ${L.chars}자`;
     const pre = document.createElement('pre');
     const P = E.buildPrompt(L.source === 'ai' ? E.buildLetter(ans, {alternative: alternate, day: dayNo()}) : L);
-    pre.textContent = 'AI에 보낼 프롬프트(시제품에서는 보내지 않음)\n\n[system]\n' + P.system + '\n\n[user]\n' + P.user;
+    pre.textContent = 'AI에 보낼 프롬프트(지금은 AI 연결이 꺼져 있어 보내지 않음)\n\n[system]\n' + P.system + '\n\n[user]\n' + P.user;
     body.append(info, t1, t2, pre);
   }
 

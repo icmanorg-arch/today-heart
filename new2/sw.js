@@ -1,5 +1,5 @@
 /* 오늘의 마음 — 오프라인 보관. 앱 파일만 기기에 보관하고, 답변은 여기에 넣지 않는다. */
-const VERSION = '76c15ddd3aba';
+const VERSION = '466319c27b4a';
 const CACHE = 'heart2-' + VERSION;
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', event => {
